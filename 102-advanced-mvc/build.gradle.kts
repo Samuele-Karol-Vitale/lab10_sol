@@ -16,6 +16,7 @@ repositories {
 
 dependencies {
     compileOnly("com.github.spotbugs:spotbugs-annotations:4.10.5")
+    implementation("com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:2.23.0")
 }
 
 application {
