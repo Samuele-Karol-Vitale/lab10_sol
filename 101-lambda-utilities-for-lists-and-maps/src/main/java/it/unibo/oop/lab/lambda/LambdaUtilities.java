@@ -1,6 +1,7 @@
 package it.unibo.oop.lab.lambda;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -95,8 +96,8 @@ public final class LambdaUtilities {
                 op.apply(t),
                 new HashSet<>(Set.of(t)), 
                 (oldSet, singletonSet) -> {
-                    oldSet.addAll(singletonSet);
-                    return oldSet;
+                    oldSet.forEach(singletonSet::add);
+                    return Collections.unmodifiableSet(singletonSet);
                 }
             )
         );
