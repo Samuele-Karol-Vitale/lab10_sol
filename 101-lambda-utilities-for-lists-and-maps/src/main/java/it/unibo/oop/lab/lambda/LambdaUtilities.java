@@ -68,9 +68,9 @@ public final class LambdaUtilities {
         /*
          * Suggestion: consider Optional.filter
          */ 
-        final List<Optional<T>> l = new ArrayList<>(list.size());
-        list.forEach(t -> l.add(Optional.of(t).filter(pre)));
-        return Collections.unmodifiableList(l);
+        final List<Optional<T>> filteredList = new ArrayList<>(list.size());
+        list.forEach(t -> filteredList.add(Optional.of(t).filter(pre)));
+        return Collections.unmodifiableList(filteredList);
     }
 
     /**
