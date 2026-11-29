@@ -94,7 +94,7 @@ public final class LambdaUtilities {
         list.forEach(t -> map.merge(
                 op.apply(t),
                 new HashSet<>(Set.of(t)), 
-                (singletonSet, oldSet) -> {
+                (oldSet, singletonSet) -> {
                     oldSet.addAll(singletonSet);
                     return oldSet;
                 }
