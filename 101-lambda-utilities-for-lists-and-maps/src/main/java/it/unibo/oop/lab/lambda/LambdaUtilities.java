@@ -70,7 +70,7 @@ public final class LambdaUtilities {
          */ 
         final List<Optional<T>> l = new ArrayList<>(list.size());
         list.forEach(t -> l.add(Optional.of(t).filter(pre)));
-        return l;
+        return Collections.unmodifiableList(l);
     }
 
     /**
@@ -101,7 +101,7 @@ public final class LambdaUtilities {
                 }
             )
         );
-        return map;
+        return Collections.unmodifiableMap(map);
     }
 
     /**
@@ -126,7 +126,7 @@ public final class LambdaUtilities {
          */
         final Map<K, V> flatMap = new HashMap<>();
         map.forEach((k, v) -> flatMap.put(k, v.orElseGet(def)));
-        return flatMap;
+        return Collections.unmodifiableMap(flatMap);
     }
 
     /**
