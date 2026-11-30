@@ -42,7 +42,7 @@ public final class MusicGroupImpl implements MusicGroup {
 
     @Override
     public Stream<String> albumInYear(final int year) {
-        return null;
+        return albums.keySet().stream().filter(key -> albums.get(key) == year);
     }
 
     @Override
