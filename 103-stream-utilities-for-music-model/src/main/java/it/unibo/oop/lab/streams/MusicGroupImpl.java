@@ -1,5 +1,6 @@
 package it.unibo.oop.lab.streams;
 
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.Map;
@@ -7,6 +8,8 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.OptionalDouble;
 import java.util.Set;
+import java.util.stream.Collectors;
+
 import java.util.stream.Stream;
 
 /**
@@ -67,7 +70,9 @@ public final class MusicGroupImpl implements MusicGroup {
 
     @Override
     public Optional<String> longestAlbum() {
-        return Optional.empty();
+        return songs.stream().filter(song -> song.getAlbumName().isPresent())
+        .collect(Collectors.groupingBy(Song::getAlbumName, HashMap::new, Collectors.summingDouble(Song::getDuration)))
+        .entrySet().stream().max((a1,a2) -> Double.compare(a1.getValue(), a2.getValue())).get().getKey();
     }
 
     private static final class Song {
