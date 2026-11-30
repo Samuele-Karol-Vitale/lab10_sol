@@ -50,29 +50,49 @@ public final class MusicGroupImpl implements MusicGroup {
 
     @Override
     public int countSongs(final String albumName) {
-        return songs.stream().filter(song -> song.getAlbumName().orElse("").equals(albumName)).mapToInt(e -> Integer.valueOf(1)).sum();
+        return songs.stream()
+        .filter(song -> song.getAlbumName().isPresent() && song.getAlbumName().get().equals(albumName))
+        .mapToInt(e -> Integer.valueOf(1))
+        .sum();
     }
 
     @Override
     public int countSongsInNoAlbum() {
-        return songs.stream().filter(song -> song.getAlbumName().isEmpty()).mapToInt(e -> Integer.valueOf(1)).sum();
+        return songs.stream().filter(song -> song.getAlbumName().isEmpty())
+        .mapToInt(e -> Integer.valueOf(1))
+        .sum();
     }
 
     @Override
     public OptionalDouble averageDurationOfSongs(final String albumName) {
-        return songs.stream().filter(song -> song.getAlbumName().orElse("").equals(albumName)).mapToDouble(e -> e.getDuration()).average();
+        return songs.stream()
+        .filter(song -> song.getAlbumName().isPresent() && song.getAlbumName().get().equals(albumName))
+        .mapToDouble(e -> e.getDuration())
+        .average();
     }
 
     @Override
     public Optional<String> longestSong() {
-        return Optional.of(songs.stream().max((s1,s2) -> Double.compare(s1.getDuration(), s2.getDuration())).get().getSongName());
+        return Optional.of(
+            songs.stream()
+            .max((s1,s2) -> Double.compare(s1.getDuration(), s2.getDuration()))
+            .get()
+            .getSongName());
     }
 
     @Override
     public Optional<String> longestAlbum() {
-        return songs.stream().filter(song -> song.getAlbumName().isPresent())
-        .collect(Collectors.groupingBy(Song::getAlbumName, HashMap::new, Collectors.summingDouble(Song::getDuration)))
-        .entrySet().stream().max((a1,a2) -> Double.compare(a1.getValue(), a2.getValue())).get().getKey();
+        return songs.stream()
+        .filter(song -> song.getAlbumName().isPresent())
+        .collect(Collectors.groupingBy(
+            Song::getAlbumName,
+            HashMap::new,
+            Collectors.summingDouble(Song::getDuration)))
+        .entrySet()
+        .stream()
+        .max((a1,a2) -> Double.compare(a1.getValue(), a2.getValue()))
+        .get()
+        .getKey();
     }
 
     private static final class Song {
@@ -121,7 +141,6 @@ public final class MusicGroupImpl implements MusicGroup {
         public String toString() {
             return "Song [songName=" + songName + ", albumName=" + albumName + ", duration=" + duration + "]";
         }
-
     }
 
 }
