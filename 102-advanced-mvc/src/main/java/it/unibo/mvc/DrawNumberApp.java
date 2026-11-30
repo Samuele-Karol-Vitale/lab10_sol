@@ -3,6 +3,7 @@ package it.unibo.mvc;
 import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 
 import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.util.Arrays;
 import java.util.List;
 
@@ -10,29 +11,27 @@ import java.util.List;
  * Application entry point for DrawNumber game.
  */
 public final class DrawNumberApp implements DrawNumberViewObserver {
-    private static final int MIN = 0;
-    private static final int MAX = 100;
-    private static final int ATTEMPTS = 10;
-
-    private final DrawNumber model;
+    private DrawNumber model;
     private final List<DrawNumberView> views;
 
     /**
      * Constructor.
      *
-     * @param views
-     *            the views to attach
+     * @param views the views to attach
      */
     public DrawNumberApp(final DrawNumberView... views) {
-        /*
-         * Side-effect proof
-         */
         this.views = Arrays.asList(Arrays.copyOf(views, views.length));
         for (final DrawNumberView view: views) {
             view.setObserver(this);
             view.start();
         }
-        this.model = new DrawNumberImpl(MIN, MAX, ATTEMPTS);
+        try {
+            this.model = new DrawNumberImpl(ConfigReader.readYAMLConfigurationInResources());
+        } catch (final IOException e) {
+           for (final DrawNumberView view: views) {
+                view.displayError(e.getMessage());
+           }
+        }
     }
 
     @Override
@@ -75,7 +74,14 @@ public final class DrawNumberApp implements DrawNumberViewObserver {
      * @throws FileNotFoundException if the configuration file cannot be fetched
      */
     public static void main() throws FileNotFoundException {
-        new DrawNumberApp(new DrawNumberViewImpl());
+        final var home = System.getProperty("user.home");
+        final var separator = System.getProperty("file.separator");
+        final var logFile = "log.txt";
+        new DrawNumberApp(
+            new DrawNumberViewImpl(),
+            new DrawNumberViewImpl(),
+            new PrintStreamView(home + separator + logFile),
+            new PrintStreamView(System.out));
     }
 
 }
