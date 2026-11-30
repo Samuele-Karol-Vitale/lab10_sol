@@ -57,7 +57,7 @@ public final class MusicGroupImpl implements MusicGroup {
 
     @Override
     public OptionalDouble averageDurationOfSongs(final String albumName) {
-        return OptionalDouble.empty();
+        return songs.stream().filter(song -> song.getAlbumName().orElse("").equals(albumName)).mapToDouble(e -> e.getDuration()).average();
     }
 
     @Override
