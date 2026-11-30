@@ -52,22 +52,22 @@ public final class MusicGroupImpl implements MusicGroup {
     public int countSongs(final String albumName) {
         return songs.stream()
         .filter(song -> song.getAlbumName().isPresent() && song.getAlbumName().get().equals(albumName))
-        .mapToInt(e -> Integer.valueOf(1))
-        .sum();
+        .toList()
+        .size();
     }
 
     @Override
     public int countSongsInNoAlbum() {
         return songs.stream().filter(song -> song.getAlbumName().isEmpty())
-        .mapToInt(e -> Integer.valueOf(1))
-        .sum();
+        .toList()
+        .size();
     }
 
     @Override
     public OptionalDouble averageDurationOfSongs(final String albumName) {
         return songs.stream()
         .filter(song -> song.getAlbumName().isPresent() && song.getAlbumName().get().equals(albumName))
-        .mapToDouble(e -> e.getDuration())
+        .mapToDouble(Song::getDuration)
         .average();
     }
 
@@ -75,7 +75,7 @@ public final class MusicGroupImpl implements MusicGroup {
     public Optional<String> longestSong() {
         return Optional.of(
             songs.stream()
-            .max((s1,s2) -> Double.compare(s1.getDuration(), s2.getDuration()))
+            .max((s1, s2) -> Double.compare(s1.getDuration(), s2.getDuration()))
             .get()
             .getSongName());
     }
@@ -90,7 +90,7 @@ public final class MusicGroupImpl implements MusicGroup {
             Collectors.summingDouble(Song::getDuration)))
         .entrySet()
         .stream()
-        .max((a1,a2) -> Double.compare(a1.getValue(), a2.getValue()))
+        .max((a1, a2) -> Double.compare(a1.getValue(), a2.getValue()))
         .get()
         .getKey();
     }
