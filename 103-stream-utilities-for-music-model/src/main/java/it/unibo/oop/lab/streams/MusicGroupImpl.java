@@ -62,7 +62,7 @@ public final class MusicGroupImpl implements MusicGroup {
 
     @Override
     public Optional<String> longestSong() {
-        return Optional.empty();
+        return Optional.of(songs.stream().max((s1,s2) -> Double.compare(s1.getDuration(), s2.getDuration())).get().getSongName());
     }
 
     @Override
