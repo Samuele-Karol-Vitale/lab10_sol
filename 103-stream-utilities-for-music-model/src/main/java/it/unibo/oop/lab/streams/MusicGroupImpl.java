@@ -52,7 +52,7 @@ public final class MusicGroupImpl implements MusicGroup {
 
     @Override
     public int countSongsInNoAlbum() {
-        return -1;
+        return songs.stream().filter(song -> song.getAlbumName().isEmpty()).mapToInt(e -> Integer.valueOf(1)).sum();
     }
 
     @Override
