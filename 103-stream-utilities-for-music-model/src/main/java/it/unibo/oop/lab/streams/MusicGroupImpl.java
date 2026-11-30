@@ -50,14 +50,14 @@ public final class MusicGroupImpl implements MusicGroup {
 
     @Override
     public int countSongs(final String albumName) {
-        return (int)songs.stream()
+        return (int) songs.stream()
         .filter(song -> song.getAlbumName().isPresent() && song.getAlbumName().get().equals(albumName))
         .count();
     }
 
     @Override
     public int countSongsInNoAlbum() {
-        return (int)songs.stream().filter(song -> song.getAlbumName().isEmpty())
+        return (int) songs.stream().filter(song -> song.getAlbumName().isEmpty())
         .count();
     }
 
